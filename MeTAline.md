@@ -1,5 +1,3 @@
-Welcome to the meTAline wiki!
-
 [![DOI](https://zenodo.org/badge/431438117.svg)](https://zenodo.org/badge/latestdoi/431438117)
 
 # MeTAline: a snakemake pipeline for the study of metagenomes <a id="metaline" />
