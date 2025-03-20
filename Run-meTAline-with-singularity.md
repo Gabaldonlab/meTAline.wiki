@@ -1,4 +1,4 @@
-You can download an already built singularity image [metaline.sif](https://github.com/Gabaldonlab/meTAline/releases/tag/v1.0.0)
+You can download an already built singularity image [metaline.sif](https://github.com/Gabaldonlab/meTAline/releases/download/v1.0.0/metaline.sif)
 
 ## Creation of the config file
 ```sh
