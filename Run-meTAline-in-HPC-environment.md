@@ -54,4 +54,4 @@ You can run it with:
 sbatch ./example_hpc_sbatch.job
 ```
 
-To see more SLURM job examples, you can visit the [examples directory](https://github.com/Gabaldonlab/meTAline/tree/main/examples) !
+To see more SLURM job examples (using array of greasies for parallelization), you can visit the [examples directory](https://github.com/Gabaldonlab/meTAline/tree/main/examples) !
