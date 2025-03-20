@@ -24,3 +24,21 @@ singularity run --cleanenv /path/metaline.sif metaline \ # Path where the downlo
     -j 16 \
     --configfile /path/mock_whole.json #indicate where the created config file is
 ```
+
+**OR test it with dry run only!**
+
+```bash
+singularity run --cleanenv metaline.sif \
+    metaline \
+    -r all \
+    -j 16 \
+    --configfile my_metaline_config.json \
+    -n
+```
+
+The -n option is for a dry run, avoding the execution of any job yet. -j is the number of threads provided to the pipeline. In this specific example, we selected the rule all using the parameter -r. You can use different configs by adding the --configfile parameter but it requires that you comment the configfile argument in the main meTAline.smk.
+
+For further information about the flags, run:
+```bash
+singularity run --cleanenv metaline.sif metaline-generate-config -h
+```
