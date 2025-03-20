@@ -45,22 +45,6 @@ make download-test-datasets
 6. Execute meTAline with the following commands:
 - Generate the configuration file to run the job:
 ```sh
-singularity run --cleanenv ./metaline.sif metaline-generate-config \
-    --configFile test_run.json \
-    --extension fq.gz \
-    --basedir ./test_output \
-    --reads-directory  ./test_input \
-    --reference-genome ./test_input/test_datasets/grch38_genome.tar.gz \
-    --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904.tgz \
-    --sample-barcode test_run \
-    --fastqs V300091236_L01_100 \
-    --metaphlan_db ./test_input/test_datasets/metaphlan_dbs \
-    --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 \
-    --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
-    --protein_db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz
-```
-
-```sh
 docker run --rm \
     -v ./test_input:/input-directory \
     -v ./test_output:/output-directory \
