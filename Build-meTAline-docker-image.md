@@ -3,6 +3,7 @@ Follow the official documentation to install the Docker Engine corresponding to 
 
 ---
 
+### Get the Docker image
 There are two ways to get the meTAline Docker image.
 
 1. Build it from scratch:
