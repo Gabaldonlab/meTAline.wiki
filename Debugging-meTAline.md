@@ -1,5 +1,28 @@
 ## With Docker
 
+### VsCode
+
+1. Install the Docker extension inside your editor
+![image](https://github.com/user-attachments/assets/27b5820b-9b73-4854-b754-6a8843e56200)
+
+
+2. Spin up an interactive container based on the cgenomics/metaline:latest Docker image
+```sh
+docker run -dit \
+    --name metaline-debug \
+    -v ./test_input:/input-directory \
+    -v ./test_output:/output-directory \
+    cgenomics/metaline:latest 
+```
+
+3. Attach a VsCode instance to the running container
+![image](https://github.com/user-attachments/assets/d1c83d87-241b-43a0-b5f5-f8ccd3332ba6)
+
+4. Install the Python extensions inside the attach VsCode instance
+![image](https://github.com/user-attachments/assets/f89063ad-b389-4590-8d35-6d644a9b8583)
+
+5. Then you can set your breakpoint and debug as normally
+![image](https://github.com/user-attachments/assets/45038888-ec12-45f1-a12a-39e1033ef9f1)
 
 
 ---
