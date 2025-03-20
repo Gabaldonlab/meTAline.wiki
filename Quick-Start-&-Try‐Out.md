@@ -7,6 +7,90 @@ Quickly test meTAline with very little setup, and have a look at the structure a
 ---
 
 ### With Docker
+1. Install Docker
+Follow the [Official documentation](https://docs.docker.com/engine/install/)
+
+2. Clone the meTAline repository
+```sh
+git clone https://github.com/gabaldonlab/metaline
+```
+
+3. Change your working directory for meTAline
+```sh
+cd metaline
+```
+
+4. Get Docker image
+There are two ways to get the meTAline Docker image.
+
+- Pull it from the Dockerhub registry:
+```sh
+docker pull cgenomics/metaline:latest
+```
+
+- Build it from scratch:
+```sh
+make docker-image  # Which translates to: docker image build -t metaline:latest .
+```
+
+5. Download the provided test datasets
+```sh
+make download-test-datasets
+```
+*OR*
+```sh
+./_scripts/download_test_datasets
+```
+
+6. Execute meTAline with the following commands:
+- Generate the configuration file to run the job:
+```sh
+singularity run --cleanenv ./metaline.sif metaline-generate-config \
+    --configFile test_run.json \
+    --extension fq.gz \
+    --basedir ./test_output \
+    --reads-directory  ./test_input \
+    --reference-genome ./test_input/test_datasets/grch38_genome.tar.gz \
+    --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904.tgz \
+    --sample-barcode test_run \
+    --fastqs V300091236_L01_100 \
+    --metaphlan_db ./test_input/test_datasets/metaphlan_dbs \
+    --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 \
+    --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
+    --protein_db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz
+```
+
+```sh
+docker run --rm \
+    -v ./test_input:/input-directory \
+    -v ./test_output:/output-directory \
+    cgenomics/metaline:latest \
+    metaline-generate-config \
+    --configFile /output-directory/test_run.json \
+    --extension fq.gz \
+    --basedir /output-directory/ \
+    --reads-directory  /input-directory/ \
+    --reference-genome /input-directory/test_datasets/grch38_genome.tar.gz \
+    --krakendb /input-directory/test_datasets/minikraken2_v2_8GB_201904.tgz \
+    --sample-barcode test_run \
+    --fastqs V300091236_L01_100 \
+    --metaphlan_db /input-directory/test_datasets/metaphlan_dbs \
+    --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 \
+    --n_db /input-directory/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
+    --protein_db /input-directory/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz
+```
+
+- Run the job with the previously generated configuration file:
+```sh
+docker run --rm \
+    -v ./test_input:/input-directory \
+    -v ./test_output:/output-directory \
+    cgenomics/metaline:latest \
+    metaline \
+        -r kmer_taxonomy \
+        -j 16 \
+        --configfile /output-directory/test_run.json # Indicate where the created config file (path in --configFile) is
+```
 
 ---
 
@@ -26,60 +110,82 @@ singularity --version
 ```sh
 git clone https://github.com/gabaldonlab/metaline
 ```
+
 3. Change your working directory for meTAline
 ```sh
 cd metaline
 ```
-4. Download the provided test datasets
+
+4. Get Singularity image
+If you are on Debian based Linux (like Ubuntu) with x86-64 CPU architecture, then you can simply download the provided [Singularity image](https://github.com/Gabaldonlab/meTAline/releases/download/v1.0.0/metaline.sif)
+
+If you are with other kind of CPU architecture or operating system, other Linux flavors or Mac (Windows is not supported by Singularity), then we recommend a fresh build, with the following command:
+
+```sh
+make singularity
+```
+Which will create a `./metaline.sif` file in the root of your cloned repository.
+
+5. Download the provided test datasets
 ```sh
 make download-test-datasets
 ```
-**OR**
+*OR*
 ```sh
 ./_scripts/download_test_datasets
 ```
-5. Execute meTAline with the following command:
-// TODO
+
+6. Execute meTAline with the following commands:
+- Generate the configuration file to run the job:
+```sh
+singularity run --cleanenv ./metaline.sif metaline-generate-config \
+    --configFile test_run.json \
+    --extension fq.gz \
+    --basedir ./test_output \
+    --reads-directory  ./test_input \
+    --reference-genome ./test_input/test_datasets/grch38_genome.tar.gz \
+    --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904.tgz \
+    --sample-barcode test_run \
+    --fastqs V300091236_L01_100 \
+    --metaphlan_db ./test_input/test_datasets/metaphlan_dbs \
+    --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 \
+    --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
+    --protein_db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz
+```
+
+- Run the job with the previously generated configuration file:
+```sh
+singularity run --cleanenv ./metaline.sif metaline
+    -r kmer_taxonomy \
+    -j 16 \
+    --configfile ./test_run.json
+```
 
 ---
 
-## Try-Out
+## Related directories
 To try the pipeline we provide test mock samples and a selection of external datasets to download:
 
 `test_input` directory:
 ```sh
-tree -L 1 ./test_input/
+tree ./test_input/
 ./test_input/
 ├── explanation.txt
+├── test_datasets
+│   ├── chocophlan_EC_FILTERED.v4_alpha.tar.gz
+│   ├── grch38_genome.tar.gz
+│   ├── metaphlan_dbs
+│   │   ├── mpa_vJun23_CHOCOPhlAnSGB_202307_marker_info.txt.bz2
+│   │   ├── mpa_vJun23_CHOCOPhlAnSGB_202307.md5
+│   │   ├── mpa_vJun23_CHOCOPhlAnSGB_202307_species.txt.bz2
+│   │   └── mpa_vJun23_CHOCOPhlAnSGB_202307.tar
+│   ├── minikraken2_v2_8GB_201904.tgz
+│   └── uniref90_annotated_v4_alpha_ec_filtered.tar.gz
 ├── V300091236_L01_100_1.fq.gz
 └── V300091236_L01_100_2.fq.gz
 ```
 
-Download the `test_datasets` directory's datasets by running the following command:
-
-```sh
-make download-test-datasets
-```
-
-Which translates to:
-```sh
-./_scripts/download_test_datasets
-```
-
-```sh
-tree -L 1 ./test_data
-test_data
-├── chocophlan.v4_alpha.tar.gz
-├── grch38_genome.tar.gz
-├── minikraken2_v2_8GB_201904.tgz
-├── mpa_vJun23_CHOCOPhlAnSGB_202307_marker_info.txt.bz2
-├── mpa_vJun23_CHOCOPhlAnSGB_202307.md5
-├── mpa_vJun23_CHOCOPhlAnSGB_202307_species.txt.bz2
-├── mpa_vJun23_CHOCOPhlAnSGB_202307.tar
-└── uniref90_annotated_v4_alpha_ec_filtered.tar.gz
-```
-
-An output sample of the pipeline, after running all the rules:
+An output example of the pipeline, after running all the rules:
 ```sh
 metaline-test-output/
 ├── BAM
