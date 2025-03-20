@@ -1,7 +1,7 @@
 ## Citations / Acknowledgments <a id="citations" />
 
 ### Snakemake <a id="snakemake" />
-[Sustainable data analysis with Snakemake](<(https://doi.org/10.12688/f1000research.29032.1)>)
+[Sustainable data analysis with Snakemake](https://doi.org/10.12688/f1000research.29032.1)
 
 ### Kraken2 <a id="kraken2" />
 [Improved metagenomic analysis with Kraken 2](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1891-0)
