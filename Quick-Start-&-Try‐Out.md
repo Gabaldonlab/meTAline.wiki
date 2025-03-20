@@ -54,8 +54,8 @@ docker run --rm \
     --extension fq.gz \
     --basedir /output-directory/ \
     --reads-directory  /input-directory/ \
-    --reference-genome /input-directory/test_datasets/grch38_genome.tar.gz \
-    --krakendb /input-directory/test_datasets/minikraken2_v2_8GB_201904.tgz \
+    --reference-genome /input-directory/test_datasets/grch38_index/genome \
+    --krakendb /input-directory/test_datasets/minikraken2_v2_8GB_201904_UPDATE \
     --sample-barcode test_run \
     --fastqs V300091236_L01_100 \
     --metaphlan_db /input-directory/test_datasets/metaphlan_dbs \
@@ -127,8 +127,8 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config \
     --extension fq.gz \
     --basedir ./test_output \
     --reads-directory  ./test_input \
-    --reference-genome ./test_input/test_datasets/grch38_genome.tar.gz \
-    --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904.tgz \
+    --reference-genome ./test_input/test_datasets/grch38/genome \
+    --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE \
     --sample-barcode test_run \
     --fastqs V300091236_L01_100 \
     --metaphlan_db ./test_input/test_datasets/metaphlan_dbs \
