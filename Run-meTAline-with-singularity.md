@@ -1,6 +1,8 @@
+You can download an already built singularity image [metaline.sif](https://github.com/Gabaldonlab/meTAline/releases/tag/v1.0.0)
+
 ## Creation of the config file
 ```sh
-singularity run --cleanenv /path/metaline.sif metaline-generate-config \ # Path where the downloaded .sif image is. You can downloaded from https://github.com/Gabaldonlab/meTAline/releases/tag/v1.0.0 [metaline.sif]
+singularity run --cleanenv /path/metaline.sif metaline-generate-config \ # Path where the downloaded .sif image is.
     --configFile mock_whole.json \ # Name you want to give to the singularity image
     --extension fq.gz \ # Extension of the raw reads files
     --basedir /path/OUT_TEST_MOCK \ # Base directory in which the pipeline will create output
