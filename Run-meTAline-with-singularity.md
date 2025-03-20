@@ -3,7 +3,7 @@ You can download an already built singularity image [metaline.sif](https://githu
 ## Creation of the config file
 ```sh
 singularity run --cleanenv /path/metaline.sif metaline-generate-config \ # Path where the downloaded .sif image is.
-    --configFile mock_whole.json \ # Name you want to give to the singularity image
+    --configFile mock_whole.json \ # Name you want to give to the output configuration file.
     --extension fq.gz \ # Extension of the raw reads files
     --basedir /path/OUT_TEST_MOCK \ # Base directory in which the pipeline will create output
     --reads-directory  /path/test_input  \  # Directory where the fastqs reads are stored
@@ -22,7 +22,7 @@ singularity run --cleanenv /path/metaline.sif metaline-generate-config \ # Path 
 singularity run --cleanenv /path/metaline.sif metaline \ # Path where the downloaded .sif image is. 
     -r kmer_taxonomy \
     -j 16 \
-    --configfile /path/mock_whole.json #indicate where the created config file is
+    --configfile /path/mock_whole.json # Indicate where the created config file is
 ```
 
 **OR test it with dry run only!**
@@ -33,7 +33,7 @@ singularity run --cleanenv metaline.sif \
     -r all \
     -j 16 \
     --configfile my_metaline_config.json \
-    -n
+    -n # Dry run
 ```
 
 The -n option is for a dry run, avoding the execution of any job yet. -j is the number of threads provided to the pipeline. In this specific example, we selected the rule all using the parameter -r. You can use different configs by adding the --configfile parameter but it requires that you comment the configfile argument in the main meTAline.smk.
