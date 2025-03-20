@@ -34,7 +34,7 @@ cd metaline
 ```sh
 make download-test-datasets
 ```
-    **OR**
+**OR**
 ```sh
 ./_scripts/download_test_datasets
 ```
