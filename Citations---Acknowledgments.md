@@ -1,6 +1,6 @@
 ## Citations / Acknowledgments <a id="citations" />
 
-![image](https://github.com/user-attachments/assets/13371ed1-6452-4669-b889-dcdcbbd25203
+![image](https://github.com/user-attachments/assets/13371ed1-6452-4669-b889-dcdcbbd25203)
 
 ### Snakemake <a id="snakemake" />
 [Sustainable data analysis with Snakemake](https://doi.org/10.12688/f1000research.29032.1)
