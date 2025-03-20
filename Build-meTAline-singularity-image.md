@@ -33,6 +33,12 @@ E.G.: [runscript is being wiped out during build process #2561](https://github.c
 make singularity
 ```
 
+Which translates to:
+```bash
+./_scripts_singularity/get_singularity_def_file_from_dockerfile.sh
+sudo singularity build metaline.sif metaline-singularity.def
+```
+
 3. Copy the output **metaline.sif** file to your cluster with the **rsync** command. Example:
 
 ```bash
