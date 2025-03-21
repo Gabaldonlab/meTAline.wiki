@@ -1,6 +1,23 @@
 meTAline is written for single input execution, without managing it's own parallelization, which simplifies development, debugging, and maintenance while avoiding parallelization issues. If you want to parallelize multiple meTAline executions, external tools like `GNU Parallel`, `xargs -P` provide flexible parallelization, allowing users to control resource allocation dynamically. This approach enhances scalability, enabling execution across multiple cores or even machines without modifying the tool itself. It also improves fault isolation, robustness, and composability within Unix pipelines and automation scripts. By keeping the tool "single-input", you maximize portability and efficiency while leaving parallel execution to specialized tools.
 
 ## Example with Xargs
+1. Create a `commands.txt` file with your commands prepared.
+
+**EXAMPLE**
+> [!NOTE]
+> To avoid any problems from miswriting newlines, it is suggested to leave the indivial job commands in one line (`metaline-generate-config` and `metaline` commands are joined together with "&&"!)
+
+```sh
+singularity run --cleanenv ./metaline.sif metaline-generate-config --configFile test_run.json --extension fq.gz --basedir ./test_output --reads-directory  ./test_input --reference-genome ./test_input/test_datasets/grch38/genome --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE --sample-barcode test_run --fastqs V300091236_L01_100 --metaphlan_db ./test_input/test_datasets/metaphlan_dbs --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz --protein_db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz && singularity run --cleanenv ./metaline.sif metaline -r kmer_taxonomy-j 16 --configfile ./test_run.json
+
+singularity run --cleanenv ./metaline.sif metaline-generate-config --configFile test_run.json --extension fq.gz --basedir ./test_output --reads-directory  ./test_input --reference-genome ./test_input/test_datasets/grch38/genome --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE --sample-barcode test_run --fastqs V300091236_L01_100 --metaphlan_db ./test_input/test_datasets/metaphlan_dbs --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz --protein_db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz && singularity run --cleanenv ./metaline.sif metaline -r kmer_taxonomy-j 16 --configfile ./test_run.json
+```
+
+2. Run the `commands.txt` file with `parallel`
+
+```sh
+xargs -I {} -P 2 sh -c "{}" < commands.txt  # Note the -P flag that controlls how many commands should be running at once during execution!
+```
 
 ## Example with GNU Parallel
 1. Install `GNU Parallel`
@@ -64,3 +81,8 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config --configFile 
 singularity run --cleanenv ./metaline.sif metaline-generate-config --configFile test_run.json --extension fq.gz --basedir ./test_output --reads-directory  ./test_input --reference-genome ./test_input/test_datasets/grch38/genome --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE --sample-barcode test_run --fastqs V300091236_L01_100 --metaphlan_db ./test_input/test_datasets/metaphlan_dbs --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz --protein_db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz && singularity run --cleanenv ./metaline.sif metaline -r kmer_taxonomy-j 16 --configfile ./test_run.json
 ```
 
+3. Run the `commands.txt` file with `parallel`
+
+```sh
+parallel -j 2 < commands.txt  # Note the -P flag that controlls how many commands should be running at once during execution!
+```
