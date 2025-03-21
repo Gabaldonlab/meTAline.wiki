@@ -2,27 +2,27 @@ You can download an already built singularity image [metaline.sif](https://githu
 
 ## Creation of the config file
 ```sh
-singularity run --cleanenv /path/metaline.sif metaline-generate-config \ # Path where the downloaded .sif image is.
-    --configFile test_run.json \ # Name you want to give to the output configuration file.
-    --extension fq.gz \ # Extension of the raw reads files
-    --basedir /path/OUT_TEST_MOCK \ # Base directory in which the pipeline will create output
-    --reads-directory  /path/test_input  \  # Directory where the fastqs reads are stored
-    --reference-genome /path/Genome  \ # Reference genome to make host depletion (optional)
-    --krakendb /path/minikraken_8GB_20200312  \ # Kraken2 databse
-    --sample-barcode mock \ # Identification of the sample in the output files
-    --fastqs V300091236_L01_100 \ # Wildcard parameter corresponding to the basename of the fastq files
-    --metaphlan_db /path/Metaphlan4/db \ # Path where the metaphlan4 database is located
-    --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 \ # Index of the metaphlan4 database
-    --n_db  /path/chocophlan \ # Humann database to do the nucleotide search (based on already built annotations)
-    --protein_db /path/uniref # Humann database to do the translation search (by default this is by-passed)
+singularity run --cleanenv ./metaline.sif metaline-generate-config \ # Path where the downloaded .sif image is.
+    --configFile test_run.json \  # Name you want to give to the output configuration file.
+    --extension fq.gz \  # Extension of the raw reads files
+    --basedir ./test_output \  # Base directory in which the pipeline will create output
+    --reads-directory  ./test_input \  # Directory where the fastqs reads are stored
+    --reference-genome ./test_input/test_datasets/grch38/genome \  # Reference genome to make host depletion (optional)
+    --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE \  # Kraken2 databse
+    --sample-barcode test_run \  # Identification of the sample in the output files
+    --fastqs V300091236_L01_100 \  # Wildcard parameter corresponding to the basename of the fastq files
+    --metaphlan_db ./test_input/test_datasets/metaphlan_dbs \  # Path where the metaphlan4 database is located
+    --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 \  # Index of the metaphlan4 database
+    --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \  # Humann database to do the nucleotide search (based on already built annotations)
+    --protein_db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz  # Humann database to do the translation search (by default this is by-passed)
 ```
 
 ## Run of the pipeline, indicating the config file with all the details
 ```sh
-singularity run --cleanenv /path/metaline.sif metaline \ # Path where the downloaded .sif image is. 
+singularity run --cleanenv ./metaline.sif metaline
     -r kmer_taxonomy \
     -j 16 \
-    --configfile /path/test_run.json # Indicate where the created config file is
+    --configfile ./test_run.json  # Indicate where the created config file is
 ```
 
 **OR test it with dry run only!**
