@@ -6,6 +6,77 @@ Quickly test meTAline with very little setup, and have a look at the structure a
 
 ---
 
+
+### With Singularity
+1. Install Singularity (This example is for Ubuntu 24.04)
+- Download from [HERE](https://github.com/sylabs/singularity/releases/tag/v4.1.5) the corresponding installation package (_.deb or _.rpm) to your operating system. (E.G.: Ubuntu 24.04 needs the "singularity-ce_4.1.5-noble_amd64.deb" file).
+- Install it from the downloaded package. Example command for the above mentioned version:
+```bash
+sudo apt install ./singularity-ce_4.1.5-noble_amd64.deb
+```
+- Test if the installation is OK.
+```bash
+singularity --version
+```
+
+2. Clone the meTAline repository
+```sh
+git clone https://github.com/gabaldonlab/metaline
+```
+
+3. Change your working directory for meTAline
+```sh
+cd metaline
+```
+
+4. Get Singularity image
+If you are on Debian based Linux (like Ubuntu) with x86-64 CPU architecture, then you can simply download the provided [Singularity image](https://github.com/Gabaldonlab/meTAline/releases/download/v1.0.0/metaline.sif)
+
+If you are with other kind of CPU architecture or operating system, other Linux flavors or Mac (Windows is not supported by Singularity), then we recommend a fresh build, with the following command:
+
+```sh
+make singularity
+```
+Which will create a `./metaline.sif` file in the root of your cloned repository.
+
+5. Download the provided test datasets
+```sh
+make download-test-datasets
+```
+*OR*
+```sh
+./_scripts/download_test_datasets
+```
+
+6. Execute meTAline with the following commands:
+- Generate the configuration file to run the job:
+```sh
+singularity run --cleanenv ./metaline.sif metaline-generate-config \
+    --configFile test_run.json \
+    --extension fq.gz \
+    --basedir ./test_output \
+    --reads-directory  ./test_input \
+    --reference-genome ./test_input/test_datasets/grch38/genome \
+    --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE \
+    --sample-barcode test_run \
+    --fastqs V300091236_L01_100 \
+    --metaphlan_db ./test_input/test_datasets/metaphlan_dbs \
+    --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 \
+    --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
+    --protein_db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz
+```
+
+- Run the job with the previously generated configuration file:
+```sh
+singularity run --cleanenv ./metaline.sif metaline
+    -r kmer_taxonomy \
+    -j 16 \
+    --configfile ./test_run.json
+```
+
+---
+
+
 ### With Docker
 1. Install Docker
 Follow the [Official documentation](https://docs.docker.com/engine/install/)
@@ -74,75 +145,6 @@ docker run --rm \
         -r kmer_taxonomy \
         -j 16 \
         --configfile /output-directory/test_run.json # Indicate where the created config file (path in --configFile) is
-```
-
----
-
-### With Singularity
-1. Install Singularity (This example is for Ubuntu 24.04)
-- Download from [HERE](https://github.com/sylabs/singularity/releases/tag/v4.1.5) the corresponding installation package (_.deb or _.rpm) to your operating system. (E.G.: Ubuntu 24.04 needs the "singularity-ce_4.1.5-noble_amd64.deb" file).
-- Install it from the downloaded package. Example command for the above mentioned version:
-```bash
-sudo apt install ./singularity-ce_4.1.5-noble_amd64.deb
-```
-- Test if the installation is OK.
-```bash
-singularity --version
-```
-
-2. Clone the meTAline repository
-```sh
-git clone https://github.com/gabaldonlab/metaline
-```
-
-3. Change your working directory for meTAline
-```sh
-cd metaline
-```
-
-4. Get Singularity image
-If you are on Debian based Linux (like Ubuntu) with x86-64 CPU architecture, then you can simply download the provided [Singularity image](https://github.com/Gabaldonlab/meTAline/releases/download/v1.0.0/metaline.sif)
-
-If you are with other kind of CPU architecture or operating system, other Linux flavors or Mac (Windows is not supported by Singularity), then we recommend a fresh build, with the following command:
-
-```sh
-make singularity
-```
-Which will create a `./metaline.sif` file in the root of your cloned repository.
-
-5. Download the provided test datasets
-```sh
-make download-test-datasets
-```
-*OR*
-```sh
-./_scripts/download_test_datasets
-```
-
-6. Execute meTAline with the following commands:
-- Generate the configuration file to run the job:
-```sh
-singularity run --cleanenv ./metaline.sif metaline-generate-config \
-    --configFile test_run.json \
-    --extension fq.gz \
-    --basedir ./test_output \
-    --reads-directory  ./test_input \
-    --reference-genome ./test_input/test_datasets/grch38/genome \
-    --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE \
-    --sample-barcode test_run \
-    --fastqs V300091236_L01_100 \
-    --metaphlan_db ./test_input/test_datasets/metaphlan_dbs \
-    --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 \
-    --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
-    --protein_db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz
-```
-
-- Run the job with the previously generated configuration file:
-```sh
-singularity run --cleanenv ./metaline.sif metaline
-    -r kmer_taxonomy \
-    -j 16 \
-    --configfile ./test_run.json
 ```
 
 ---
