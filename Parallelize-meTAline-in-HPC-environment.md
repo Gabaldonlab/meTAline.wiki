@@ -1,6 +1,12 @@
 meTAline is written for single input execution, without managing it's own parallelization, which simplifies development, debugging, and maintenance while avoiding parallelization issues.
 If you want to parallelize multiple meTAline executions, external tools like `GREASY arrays with SLURM` provide flexible parallelization, allowing users to control resource allocation dynamically. This approach enhances scalability, enabling execution across multiple computational nodes or even machines without modifying the tool itself. It also improves fault isolation, robustness, and composability within Unix pipelines and automation scripts. By keeping the tool "single-input", you maximize portability and efficiency while leaving parallel execution to specialized tools.
 
+With meTAline we provide the [metaline-prepare-greasy-array-job](https://github.com/Gabaldonlab/meTAline/wiki/Metaline-prepare-greasy-array-job) CLI tool to pre-generate the config files and metaline commands for a greasy array job launch on SLURM based compute nodes.
+
+> [!IMPORTANT]
+> It is important for different users to review and adjust the `launch_metaline.job` file according to their HPC cluster's SLURM setup because
+
+
 **EXAMPLE**
 
 1. Download samples:
@@ -19,34 +25,6 @@ wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR101/008/ERR1018218/ERR1018218_2.f
 ```
 
 2. In the HPC cluster execute the following provided shell scripts in order:
-
-2.2. Create configs automatically:
-```sh
-./make_configs.sh
-```
-
-2.3. Make greasy list:
-```sh
-./OUT/make_joblist_and_greasylist.sh
-```
-
-2.4. Launch the jobs in arrays:
-```sh
-sbatch ./job_array_olfat.job
-```
-
-JOB FILE:
-/gpfs/projects/bsc40/current/okhannous/MeTAline_paper/BMC_version/raw_data/job_array_olfat.job
-
-**OUTPUT:**
-./OUT
-./OUT/ERR1018192
-./OUT/ERR1018218
-./OUT/ERR1018234
-./OUT/ERR1018263
-
-
-
 
 
 
