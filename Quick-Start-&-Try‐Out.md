@@ -76,7 +76,6 @@ singularity run --cleanenv ./metaline.sif metaline
 
 ---
 
-
 ### With Docker
 1. Install Docker
 Follow the [Official documentation](https://docs.docker.com/engine/install/)
