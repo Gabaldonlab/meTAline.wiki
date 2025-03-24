@@ -6,16 +6,6 @@ This script automates the preparation of a greasy array job for submitting multi
 - Splits jobs into job lists for parallel execution.
 - Creates a SLURM job submission script for execution.
 
-## Prerequisites
-Ensure you have the following dependencies installed and available in your HPC environment:
-- Python 3.x
-- Singularity
-- SLURM Workload Manager
-- Kraken2 Database
-- MeTAline
-- Metaphlan Database
-- Greasy (2.2.4.1)
-
 ## Installation
 Clone the repository and navigate to the script directory:
 ```sh
