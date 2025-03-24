@@ -2,27 +2,27 @@ You can download an already built singularity image [metaline.sif](https://githu
 
 ## Creation of the config file
 ```sh
-singularity run --cleanenv ./metaline.sif metaline-generate-config \ # Path where the downloaded .sif image is.
-    --configFile test_run.json \  # Name you want to give to the output configuration file.
-    --extension fq.gz \  # Extension of the raw reads files
-    --basedir ./test_output \  # Base directory in which the pipeline will create output
-    --reads-directory  ./test_input \  # Directory where the fastqs reads are stored
-    --reference-genome ./test_input/test_datasets/grch38/genome \  # Reference genome to make host depletion (optional)
-    --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE \  # Kraken2 databse
-    --sample-barcode test_run \  # Identification of the sample in the output files
-    --fastq-prefix V300091236_L01_100 \  # Wildcard parameter corresponding to the basename of the fastq files
-    --metaphlan_db ./test_input/test_datasets/metaphlan_dbs \  # Path where the metaphlan4 database is located
-    --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 \  # Index of the metaphlan4 database
-    --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \  # Humann database to do the nucleotide search (based on already built annotations)
-    --protein_db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz  # Humann database to do the translation search (by default this is by-passed)
+singularity run --cleanenv ./metaline.sif metaline-generate-config `# Path where the downloaded .sif image is.` \
+    --configFile ./test_output/test_run.json `# Name you want to give to the output configuration file.` \
+    --extension fq.gz `# Extension of the raw reads files` \
+    --basedir ./test_output `# Base directory in which the pipeline will create output` \
+    --reads-directory  ./test_input `# Directory where the fastqs reads are stored` \
+    --reference-genome ./test_input/test_datasets/grch38_index/genome `# Reference genome to make host depletion (optional)` \
+    --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE `# Kraken2 databse` \
+    --sample-barcode test_run `# Identification of the sample in the output files` \
+    --fastq-prefix V300091236_L01_100 `# Wildcard parameter corresponding to the basename of the fastq files` \
+    --metaphlan_db ./test_input/test_datasets/metaphlan_dbs `# Path where the metaphlan4 database is located` \
+    --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 `# Index of the metaphlan4 database` \
+    --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz `# Humann database to do the nucleotide search (based on already built annotations)` \
+    --protein_db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz  `# Humann database to do the translation search (by default this is by-passed)`
 ```
 
 ## Run of the pipeline, indicating the config file with all the details
 ```sh
-singularity run --cleanenv ./metaline.sif metaline
+singularity run --cleanenv ./metaline.sif metaline \
     -r kmer_taxonomy \
     -j 16 \
-    --configfile ./test_run.json  # Indicate where the created config file is
+    --configfile ./test_output/test_run.json  # Indicate where the created config file is
 ```
 
 **OR test it with dry run only!**
@@ -36,9 +36,16 @@ singularity run --cleanenv metaline.sif \
     -n # Dry run
 ```
 
-The -n option is for a dry run, avoding the execution of any job yet. -j is the number of threads provided to the pipeline. In this specific example, we selected the rule all using the parameter -r. You can use different configs by adding the --configfile parameter but it requires that you comment the configfile argument in the main meTAline.smk.
+The `-n` option is for a dry run, avoding the execution of any job yet. `-j` is the number of threads provided to the pipeline. In this specific example, we selected the rule all using the parameter `-r`. You can use different configs by adding the `--configfile` parameter but it requires that you comment the configfile argument in the main meTAline.smk.
 
 For further information about the flags, run:
+
+**metaline-generate-config**
 ```bash
 singularity run --cleanenv metaline.sif metaline-generate-config -h
+```
+
+**metaline**
+```bash
+singularity run --cleanenv metaline.sif metaline -h
 ```
