@@ -1,11 +1,11 @@
 ## Base Docker command
 
 ```sh
-docker run --rm \
-    -v /path/to/input:/app/input \
-    -v /path/to/output:/app/output \
-    cgenomics/metaline:latest \
-    <command_placeholder> /input-directory /output-directory
+docker run --rm \  # Runs the Docker container and removes it after it finishes running
+    -v /path/to/input:/app/input \  # Mounts the host's input directory to the /app/input directory inside the container
+    -v /path/to/output:/app/output \  # Mounts the host's output directory to the /app/output directory inside the container
+    cgenomics/metaline:latest \  # The name of your Docker image
+    <command_placeholder> /input-directory /output-directory  # The script is executed with /input-directory and /output-directory as arguments
 ```
 
 Breakdown of the command:
@@ -25,56 +25,62 @@ Your script will now be able to access the input and output directories using th
 ## Creation of the config file
 
 ```sh
-docker run --rm \
-    -v /path/to/input-directory:/input-directory \
-    -v /path/to/output-directory:/output-directory \
-    cgenomics/metaline:latest \
-    metaline-generate-config \
-        --configFile test_run.json \ # Name you want to give to the output configuration file.
-        --extension fq.gz \ # Extension of the raw reads files
-        --basedir /output-directory/ \ # Base directory in which the pipeline will create output
-        --reads-directory  /input-directory/  \  # Directory where the fastqs reads are stored
-        --reference-genome /input-directory/test_datasets/grch38_index/genome  \ # Reference genome to make host depletion (optional)
-        --krakendb /input-directory/test_datasets/minikraken2_v2_8GB_201904_UPDATE  \ # Kraken2 databse
-        --sample-barcode test_run \ # Identification of the sample in the output files
-        --fastq-prefix V300091236_L01_100 \ # Wildcard parameter corresponding to the basename of the fastq files
-        --metaphlan_db /input-directory/test_datasets/metaphlan_dbs \ # Path where the metaphlan4 database is located
-        --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 \ # Index of the metaphlan4 database
-        --n_db  /input-directory/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \ # Humann database to do the nucleotide search (based on already built annotations)
-        --protein_db /input-directory/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz # Humann database to do the translation search (by default this is by-passed)
+docker run --rm `# Runs the Docker container and removes it after it finishes running` \
+    -v ./test_input:/input-directory `# Mounts the host's input directory to the /input-directory directory inside the container` \
+    -v ./test_output:/output-directory `# Mounts the host's output directory to the /output-directory directory inside the container` \
+    cgenomics/metaline:latest `# The name of your Docker image` \
+    metaline-generate-config `# Command to generate the config file` \
+        --configFile /output-directory/test_run.json `# Name you want to give to the output configuration file` \
+        --extension fq.gz `# Extension of the raw reads files` \
+        --basedir /output-directory/ `# Base directory in which the pipeline will create output` \
+        --reads-directory  /input-directory/  `# Directory where the fastqs reads are stored` \
+        --reference-genome /input-directory/test_datasets/grch38_index/genome  `# Reference genome to make host depletion (optional)` \
+        --krakendb /input-directory/test_datasets/minikraken2_v2_8GB_201904_UPDATE  `# Kraken2 database` \
+        --sample-barcode test_run `# Identification of the sample in the output files` \
+        --fastq-prefix V300091236_L01_100 `# Wildcard parameter corresponding to the basename of the fastq files` \
+        --metaphlan_db /input-directory/test_datasets/metaphlan_dbs `# Path where the metaphlan4 database is located` \
+        --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 `# Index of the metaphlan4 database` \
+        --n_db  /input-directory/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz `# Humann database to do the nucleotide search (based on already built annotations)` \
+        --protein_db /input-directory/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz  `# Humann database to do the translation search (by default this is by-passed)`
 ```
 
 ## Run of the pipeline, indicating the config file with all the details
 
 ```sh
-docker run --rm \
-    -v ./test_input:/input-directory \
-    -v ./test_output:/output-directory \
-    cgenomics/metaline:latest \
-    metaline \
-        -r kmer_taxonomy \
-        -j 16 \
-        --configfile /output-directory/test_run.json # Indicate where the created config file (path in --configFile) is
+docker run --rm `# Runs the Docker container and removes it after it finishes running` \
+    -v ./test_input:/input-directory `# Mounts the host's input directory to the /input-directory directory inside the container` \
+    -v ./test_output:/output-directory `# Mounts the host's output directory to the /output-directory directory inside the container` \
+    cgenomics/metaline:latest `# The name of your Docker image` \
+    metaline `# Command to run the pipeline` \
+        -r kmer_taxonomy `# Rule to execute` \
+        -j 16 `# Number of threads provided to the pipeline` \
+        --configfile /output-directory/test_run.json  `# Indicate where the created config file (path in --configFile) is`
 ```
 
 **OR test it with dry run only!**
 
 ```bash
-docker run --rm \
-    -v ./test_input:/input-directory \
-    -v ./test_output:/output-directory \
-    cgenomics/metaline:latest \
-    metaline \
-        -r kmer_taxonomy \
-        -j 16 \
-        --configfile /output-directory/test_run.json # Indicate where the created config file (path in --configFile) is
-        -n # Dry run
+docker run --rm \  # Runs the Docker container and removes it after it finishes running
+    -v ./test_input:/input-directory \  # Mounts the host's input directory to the /input-directory directory inside the container
+    -v ./test_output:/output-directory \  # Mounts the host's output directory to the /output-directory directory inside the container
+    cgenomics/metaline:latest \  # The name of your Docker image
+    metaline \  # Command to run the pipeline
+        -r kmer_taxonomy \  # Rule to execute
+        -j 16 \  # Number of threads provided to the pipeline
+        --configfile /output-directory/test_run.json \  # Indicate where the created config file (path in --configFile) is
+        -n  # Dry run
 ```
 
-The -n option is for a dry run, avoding the execution of any job yet. -j is the number of threads provided to the pipeline. In this specific example, we selected the rule all using the parameter -r. You can use different configs by adding the --configfile parameter but it requires that you comment the configfile argument in the main meTAline.smk.
+The `-n` option is for a dry run, avoiding the execution of any job yet. `-j` is the number of threads provided to the pipeline. In this specific example, we selected the rule all using the parameter `-r`. You can use different configs by adding the `--configfile` parameter but it requires that you comment the configfile argument in the main meTAline.smk.
 
 For further information about the flags, run:
 
+**metaline-generate-config**
 ```bash
-singularity run --cleanenv metaline.sif metaline-generate-config -h
+docker run --rm cgenomics/metaline:latest metaline-generate-config -h
+```
+
+**metaline**
+```bash
+docker run --rm cgenomics/metaline:latest metaline -h
 ```
