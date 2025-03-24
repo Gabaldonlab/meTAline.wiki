@@ -2,10 +2,11 @@
 Quickly test meTAline with very little setup, and have a look at the structure and formats of the output results.
 
 ### Requirements (recommended)
-// TODO
+4 CPU
+3 Gb RAM
+40 Gb free disk space
 
 ---
-
 
 ### With Singularity
 1. Install Singularity (This example is for Ubuntu 24.04)
