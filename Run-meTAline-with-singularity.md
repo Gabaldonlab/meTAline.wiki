@@ -10,7 +10,7 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config \ # Path wher
     --reference-genome ./test_input/test_datasets/grch38/genome \  # Reference genome to make host depletion (optional)
     --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE \  # Kraken2 databse
     --sample-barcode test_run \  # Identification of the sample in the output files
-    --fastqs V300091236_L01_100 \  # Wildcard parameter corresponding to the basename of the fastq files
+    --fastq-prefix V300091236_L01_100 \  # Wildcard parameter corresponding to the basename of the fastq files
     --metaphlan_db ./test_input/test_datasets/metaphlan_dbs \  # Path where the metaphlan4 database is located
     --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 \  # Index of the metaphlan4 database
     --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \  # Humann database to do the nucleotide search (based on already built annotations)

@@ -56,10 +56,10 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config \
     --extension fq.gz \
     --basedir ./test_output \
     --reads-directory  ./test_input \
-    --reference-genome ./test_input/test_datasets/grch38/genome \
+    --reference-genome ./test_input/test_datasets/grch38_index/genome \
     --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE \
     --sample-barcode test_run \
-    --fastqs V300091236_L01_100 \
+    --fastq-prefix V300091236_L01_100 \
     --metaphlan_db ./test_input/test_datasets/metaphlan_dbs \
     --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 \
     --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
@@ -127,7 +127,7 @@ docker run --rm \
     --reference-genome /input-directory/test_datasets/grch38_index/genome \
     --krakendb /input-directory/test_datasets/minikraken2_v2_8GB_201904_UPDATE \
     --sample-barcode test_run \
-    --fastqs V300091236_L01_100 \
+    --fastq-prefix V300091236_L01_100 \
     --metaphlan_db /input-directory/test_datasets/metaphlan_dbs \
     --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 \
     --n_db /input-directory/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
