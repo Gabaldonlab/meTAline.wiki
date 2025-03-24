@@ -5,7 +5,7 @@ With meTAline we provide the [metaline-prepare-greasy-array-job](https://github.
 
 **EXAMPLE**
 
-1. Download samples:
+1. Download samples (or use yours):
 ```sh
 wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR101/003/ERR1018263/ERR1018263_2.fastq.gz  # ERR1018263 read 1
 wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR101/003/ERR1018263/ERR1018263_1.fastq.gz  # ERR1018263 read 2
