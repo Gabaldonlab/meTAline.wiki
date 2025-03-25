@@ -16,6 +16,10 @@ chmod +x /usr/local/bin/metaline-prepare-greasy-array-job
 
 ## Usage
 Run the script with the required arguments as follows:
+
+> [!IMPORTANT]
+> The arguments for `--generate_config_cmd`, `--metaline_cmd` and `--greasy_cmd` must be quoted (E.G.: `--generate_config_cmd "singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-0.8.0-alpha/metaline.sif metaline-generate-config"`)
+
 ```sh
 metaline-prepare-greasy-array-job \
     --basedir /gpfs/projects/bsc40/current/dmajer/metaline-greasy-testy \
