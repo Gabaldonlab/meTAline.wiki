@@ -65,7 +65,7 @@ metaline-prepare-greasy-array-job \
 
 ## SLURM Job Submission
 > [!IMPORTANT]
-> It is important for different users to review and adjust the `launch_metaline.job` file according to their HPC cluster's SLURM setup because
+> It is important for different users to review and adjust the `launch_metaline.job` file according to their HPC cluster's SLURM setup.
 
 Once the script has generated the necessary files, and the `launch_metaline.job` has been reviewed corresponding to your cluster's Slurm setup, submit the job using:
 ```sh
