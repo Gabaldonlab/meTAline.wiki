@@ -7,6 +7,8 @@ With meTAline we provide the [metaline-prepare-greasy-array-job](https://github.
 
 1. Download samples (or use yours):
 ```sh
+cd ./test_input
+
 wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR101/003/ERR1018263/ERR1018263_2.fastq.gz  # ERR1018263 read 1
 wget -nc ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR101/003/ERR1018263/ERR1018263_1.fastq.gz  # ERR1018263 read 2
 
@@ -28,22 +30,21 @@ make download-test-datasets
 3. In the HPC cluster generate the greasy array job setup files:
 
 > [!IMPORTANT]
-> The arguments for `--generate_config_cmd`, `--metaline_cmd` and `--greasy_cmd` must be quoted (E.G.: `--generate_config_cmd "singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-0.8.0-alpha/metaline.sif metaline-generate-config"`)
+> The arguments for `--metaline_cmd` and `--greasy_cmd` must be quoted (E.G.: `--generate_config_cmd "singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-0.8.0-alpha/metaline.sif metaline-generate-config"`)
 
 ```sh
 singularity run --cleanenv ./metaline.sif metaline-prepare-greasy-array-job \
-    --basedir /gpfs/projects/bsc40/current/dmajer/metaline-greasy-testy \
-    --generate_config_cmd "singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-0.8.0-alpha/metaline.sif metaline-generate-config" \
+    --basedir ./test_output \
     --metaline_cmd "module load singularity && singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-0.8.0-alpha/metaline.sif metaline -r all -j 16 --configfile" \
     --greasy_cmd "/apps/GPP/GREASY/2.2.4.1/INTEL/IMPI/bin/greasy" \
-    --reference_genome /gpfs/projects/bsc40/project/pipelines/WGS/reference_genomes/index/T2T/T2T \
-    --krakendb /gpfs/projects/bsc40/project/pipelines/WGS/KRAKEN2_DB/KRAKEN2_DB_COMPLETE \
-    --reads_directory /gpfs/projects/bsc40/current/okhannous/MeTAline_paper/BMC_version/raw_data \
+    --reference-genome ./test_input/test_datasets/grch38_index/genome \
+    --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE \
+    --reads-directory  ./test_input \
     --fastq_extension fq.gz \
-    --metaphlan-db /gpfs/projects/bsc40/current/okhannous/Metaphlan4/db \
+    --metaphlan-db ./test_input/test_datasets/metaphlan_dbs \
     --metaphlan-index  mpa_vJun23_CHOCOPhlAnSGB_202307 \
-    --n-db /gpfs/projects/bsc40/project/pipelines/WGS/metaPhlan/metaPhla-db/chocophlan \
-    --protein-db /gpfs/projects/bsc40/project/pipelines/WGS/metaPhlan/metaPhla-db/uniref \
+    --n-db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
+    --protein-db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz \
     --max_workers 4 \
     --joblist_size 2
 ```

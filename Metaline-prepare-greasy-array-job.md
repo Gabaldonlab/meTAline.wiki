@@ -18,29 +18,27 @@ chmod +x /usr/local/bin/metaline-prepare-greasy-array-job
 Run the script with the required arguments as follows:
 
 > [!IMPORTANT]
-> The arguments for `--generate_config_cmd`, `--metaline_cmd` and `--greasy_cmd` must be quoted (E.G.: `--generate_config_cmd "singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-0.8.0-alpha/metaline.sif metaline-generate-config"`)
+> The arguments for `--metaline_cmd` and `--greasy_cmd` must be quoted (E.G.: `--generate_config_cmd "singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-0.8.0-alpha/metaline.sif metaline-generate-config"`)
 
 ```sh
 metaline-prepare-greasy-array-job \
-    --basedir /gpfs/projects/bsc40/current/dmajer/metaline-greasy-testy \
-    --generate_config_cmd "singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-0.8.0-alpha/metaline.sif metaline-generate-config" \
+    --basedir ./test_output \
     --metaline_cmd "module load singularity && singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-0.8.0-alpha/metaline.sif metaline -r all -j 16 --configfile" \
     --greasy_cmd "/apps/GPP/GREASY/2.2.4.1/INTEL/IMPI/bin/greasy" \
-    --reference_genome /gpfs/projects/bsc40/project/pipelines/WGS/reference_genomes/index/T2T/T2T \
-    --krakendb /gpfs/projects/bsc40/project/pipelines/WGS/KRAKEN2_DB/KRAKEN2_DB_COMPLETE \
-    --reads_directory /gpfs/projects/bsc40/current/okhannous/MeTAline_paper/BMC_version/raw_data \
+    --reference-genome ./test_input/test_datasets/grch38_index/genome \
+    --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE \
+    --reads-directory  ./test_input \
     --fastq_extension fq.gz \
-    --metaphlan-db /gpfs/projects/bsc40/current/okhannous/Metaphlan4/db \
-    --metaphlan-index mpa_vJun23_CHOCOPhlAnSGB_202307 \
-    --n_db /gpfs/projects/bsc40/project/pipelines/WGS/metaPhlan/metaPhla-db/chocophlan \
-    --protein-db /gpfs/projects/bsc40/project/pipelines/WGS/metaPhlan/metaPhla-db/uniref \
+    --metaphlan-db ./test_input/test_datasets/metaphlan_dbs \
+    --metaphlan-index  mpa_vJun23_CHOCOPhlAnSGB_202307 \
+    --n-db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
+    --protein-db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz \
     --max_workers 4 \
     --joblist_size 2
 ```
 
 ### Required Arguments
 - `--basedir` → Base directory for output files.
-- `--generate_config_cmd` → Command to generate MeTAline config files.
 - `--metaline_cmd` → Command to execute MeTAline.
 - `--greasy_cmd` → Command to execute Greasy.
 - `--reference_genome` → Path to the indexed reference genome.
