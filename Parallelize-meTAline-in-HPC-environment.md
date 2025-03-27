@@ -3,6 +3,37 @@ If you want to parallelize multiple meTAline executions, external tools like `GR
 
 With meTAline we provide the [metaline-prepare-greasy-array-job](https://github.com/Gabaldonlab/meTAline/wiki/Metaline-prepare-greasy-array-job) CLI tool to pre-generate the config files and metaline commands for a greasy array job launch on SLURM based compute nodes.
 
+> [!IMPORTANT]
+> To avoid any unexpected results when finding the sample code prefixes from the fastq.gz files make sure that the `--reads-directory` argument's directory path and its content conforms the following critarias
+> - 1. Use ONLY gzipped (with .gz extension) files. Do not `gunzip` them before use!
+>
+> - 2. FORWARD and REVERSE files of a sample must be in pairs
+> ```sh
+> # E.G.:
+> E100043441_L01_1_1.1.fq.gz
+> E100043441_L01_1_1.2.fq.gz
+>
+> E100043441_L01_1_2.1.fq.gz
+> E100043441_L01_1_2.2.fq.gz
+>
+> # See: The FORWARD is split into 2 files, and the REVERSE also. (N of FORWARD files == N of REVERSE files)
+> ```
+>
+> - 3. Nested directories are allowed, but the FORWARD and REVERSE sequences of a sample must be in the same subdirectory:
+> ```sh
+> ── TG0002
+>    ├── E100043441_L01_1_1.fq.gz
+>    └── E100043441_L01_1_2.fq.gz
+> ── TG0003
+>    ├── E100043441_L01_2_1.fq.gz
+>    └── E100043441_L01_2_2.fq.gz
+> ── TG0004
+>    ├── E100043441_L01_3_1.fq.gz
+>    └── E100043441_L01_3_2.fq.gz
+> ```
+
+
+
 **EXAMPLE**
 
 1. Download samples (or use yours):
