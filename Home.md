@@ -4,6 +4,7 @@ This resource is designed to guide you through the setup, execution, and optimiz
 Whether you're a researcher, bioinformatician, or enthusiast delving into metagenomics, this wiki provides detailed instructions and insights to facilitate your journey.
 
 **About meTAline**
+
 meTAline streamlines the preprocessing of short-read metagenomic data. Its workflow encompasses:
 
     Read Trimming and Filtering: Enhances data quality by removing low-quality sequences.
@@ -19,12 +20,14 @@ By automating these steps, meTAline ensures a consistent and reproducible analys
 ---
 
 [**Quick Start**](https://github.com/Gabaldonlab/meTAline/wiki/Quick-Start-&-Try%E2%80%90Out)
+
 To get started with meTAline, refer to our Quick Start & Try-Out guide.
 This section provides step-by-step instructions to help you set up and execute the pipeline efficiently for a quick trial.
 
 ---
 
 **Deployment Options**
+
 meTAline offers flexibility in deployment to suit various computational environments:
 
 **Docker**: *For containerized execution, learn how to Build and Run meTAline using Docker.*
@@ -41,6 +44,7 @@ meTAline offers flexibility in deployment to suit various computational environm
 ---
 
 **Parallelization**
+
 To expedite processing, meTAline supports parallel execution:
 
 **HPC Cluster**: *Discover strategies for Parallelizing in HPC clusters.*
@@ -52,6 +56,7 @@ To expedite processing, meTAline supports parallel execution:
 ---
 
 **Outputs and Target Rules**
+
 Understand the expected results and how to customize them:
 
 **Available Target Rules**: *Explore the Available target rules to tailor the pipeline to your specific needs.*
@@ -63,8 +68,10 @@ Understand the expected results and how to customize them:
 ---
 
 [**Debugging**](https://github.com/Gabaldonlab/meTAline/wiki/Debugging-meTAline)
+
 Want to contribute or encountered an issue? Our Debugging meTAline section offers solutions to common problems and tips for troubleshooting.
 
 [**Citations and Acknowledgments**](https://github.com/Gabaldonlab/meTAline/wiki/Citations---Acknowledgments)
+
 If meTAline contributes to your research, please refer to our Citations / Acknowledgments page for proper attribution and to recognize the efforts of the development team.
 
