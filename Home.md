@@ -7,13 +7,13 @@ Whether you're a researcher, bioinformatician, or enthusiast delving into metage
 
 meTAline streamlines the preprocessing of short-read metagenomic data. Its workflow encompasses:
 
-    Read Trimming and Filtering: Enhances data quality by removing low-quality sequences.
+    `Read Trimming and Filtering`: Enhances data quality by removing low-quality sequences.
 
-    Host Read Subtraction: Eliminates host-derived sequences to focus on microbial content.
+    `Host Read Subtraction`: Eliminates host-derived sequences to focus on microbial content.
 
-    Taxonomic Classification: Employs both k-mer approach for rapid organism identification.
+    `Taxonomic Classification`: Employs both k-mer approach for rapid organism identification.
 
-    Functional Profiling: Analyzes the functional potential of microbial communities.
+    `Functional Profiling`: Analyzes the functional potential of microbial communities.
 
 By automating these steps, meTAline ensures a consistent and reproducible analysis pipeline, saving time and reducing potential errors.
 
