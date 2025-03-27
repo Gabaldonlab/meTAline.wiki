@@ -30,16 +30,16 @@ This section provides step-by-step instructions to help you set up and execute t
 
 meTAline offers flexibility in deployment to suit various computational environments:
 
-    Docker: For containerized execution, learn how to Build and Run meTAline using Docker.
-      - [Build Docker image](https://github.com/Gabaldonlab/meTAline/wiki/Build-meTAline-docker-image)
-      - [Run with Docker](https://github.com/Gabaldonlab/meTAline/wiki/Run-meTAline-with-docker)
+**Docker**: *For containerized execution, learn how to Build and Run meTAline using Docker.*
+  - [Build Docker image](https://github.com/Gabaldonlab/meTAline/wiki/Build-meTAline-docker-image)
+  - [Run with Docker](https://github.com/Gabaldonlab/meTAline/wiki/Run-meTAline-with-docker)
 
-    Singularity: Ideal for HPC clusters, follow the guides to Build and Run meTAline with Singularity.
-      - [Build Singularity image](https://github.com/Gabaldonlab/meTAline/wiki/Build-meTAline-singularity-image)
-      - [Run with Singularity](https://github.com/Gabaldonlab/meTAline/wiki/Run-meTAline-with-singularity)
+**Singularity**: *Ideal for HPC clusters, follow the guides to Build and Run meTAline with Singularity.*
+  - [Build Singularity image](https://github.com/Gabaldonlab/meTAline/wiki/Build-meTAline-singularity-image)
+  - [Run with Singularity](https://github.com/Gabaldonlab/meTAline/wiki/Run-meTAline-with-singularity)
 
-    High-Performance Computing (HPC): For large-scale analyses, see our instructions on Running in HPC environments.
-      - [Running in HPC environment ](https://github.com/Gabaldonlab/meTAline/wiki/Run-meTAline-in-HPC-environment)
+**High-Performance Computing (HPC)**: *For large-scale analyses, see our instructions on Running in HPC environments.*
+  - [Running in HPC environment ](https://github.com/Gabaldonlab/meTAline/wiki/Run-meTAline-in-HPC-environment)
 
 ---
 
