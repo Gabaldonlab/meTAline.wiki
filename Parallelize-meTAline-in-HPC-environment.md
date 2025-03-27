@@ -31,6 +31,12 @@ With meTAline we provide the [metaline-prepare-greasy-array-job](https://github.
 >    ├── E100043441_L01_3_1.fq.gz
 >    └── E100043441_L01_3_2.fq.gz
 > ```
+> **OR in case of flat directory**
+> ```sh                                                                                                                  │~
+> ├── V300091236_L01_100_1.fq.gz                                                                                     │~
+> ├── V300091236_L01_100_2.fq.gz sh
+> ```
+
 
 
 
