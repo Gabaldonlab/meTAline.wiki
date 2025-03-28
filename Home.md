@@ -7,11 +7,11 @@ Whether you're a researcher, bioinformatician, or enthusiast delving into metage
 
 meTAline streamlines the preprocessing of short-read metagenomic data. Its workflow encompasses:
 
-`Read Trimming and Filtering`: Enhances data quality by removing low-quality sequences.
+`Read Trimming and Filtering`: Enhances data quality by removing low-quality sequences and adapters. 
 
-`Host Read Subtraction`: Eliminates host-derived sequences to focus on microbial content.
+`Host Read Subtraction`: In case a reference genome is provided,it eliminates host-derived sequences to focus on microbial content.
 
-`Taxonomic Classification`: Employs both k-mer approach for rapid organism identification.
+`Taxonomic Classification`: Employs both k-mer and gene-marker approaches for microbial identification.
 
 `Functional Profiling`: Analyzes the functional potential of microbial communities.
 
@@ -61,9 +61,6 @@ Understand the expected results and how to customize them:
 
 **Available Target Rules**: *Explore the Available target rules to tailor the pipeline to your specific needs.*
 - [Available target rules](https://github.com/Gabaldonlab/meTAline/wiki/Available-target-rules)
-
-**Benchmark Outputs**: *Review Benchmark outputs to assess performance and accuracy.*
-- [Benchmark outputs](https://github.com/Gabaldonlab/meTAline/wiki/Benchmark-outputs)
 
 ---
 
