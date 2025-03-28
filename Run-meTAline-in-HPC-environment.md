@@ -18,7 +18,7 @@ For further information about the build and setup process, visit our Wiki on [Bu
 #SBATCH --error=/hpc-cluster-data/projects/my_project/current/metaline_testing/metaline-test-output/err_out/jobnm_%j.err # File where the error is written
 
 #SBATCH --ntasks=1 # The number of parallel tasks
-#SBATCH --cpus-per-task=24 # Number of CPUs per run task
+#SBATCH --cpus-per-task=110 # Number of CPUs per run task
 #SBATCH --tasks-per-node=1 # The number of allocated task/node
 
 #SBATCH --qos=your_quality_of_service # The queue for the job
@@ -28,23 +28,26 @@ For further information about the build and setup process, visit our Wiki on [Bu
 
 module load singularity
 
-singularity run --cleanenv metaline.sif metaline-generate-config \
-    --configFile test_kraken2_standard.json \
-    --extension fq.gz \
-    --basedir /hpc-cluster-data/projects/my_project/metaline_testing/metaline-test-output \
-    --reads-directory /hpc-cluster-data/projects/my_project/metaline_testing/raw_reads_data \
-    --reference-genome /hpc-cluster-data/projects/my_project/metaline_testing/reference_genome \
-    --krakendb /hpc-cluster-data/projects/my_project/metaline_testing/WGS/KRAKEN2_DB/microbiome_db \
-    --sample-barcode metaline_test_barcode \
-    --fastq-prefix PONSJIG_165.E5-NEB-UDI \
-    --metaphlan_db /hpc-cluster-data/projects/my_project/metaline_testing/Metaphlan4/db \
-    --metaphlan_Index mpa_testing_index \
-    --n_db /hpc-cluster-data/projects/my_project/metaline_testing/WGS/humann_db \
-    --protein_db /hpc-cluster-data/projects/my_project/metaline_testing/WGS/uniref
+singularity run --cleanenv ./metaline.sif metaline-generate-config \
+    --configFile ./test_output/test_run.json `# Name you want to give to the output configuration file.` \
+    --extension fq.gz `# Extension of the raw reads files` \
+    --basedir ./test_output `# Base directory in which the pipeline will create output` \
+    --reads-directory  ./test_input `# Directory where the fastqs reads are stored` \
+    --reference-genome ./test_input/test_datasets/grch38_index/genome `# Reference genome to make host depletion (optional)` \
+    --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE `# Kraken2 databse` \
+    --sample-barcode test_run `# Identification of the sample in the output files` \
+    --fastq-prefix V300091236_L01_100 `# Wildcard parameter corresponding to the basename of the fastq files` \
+    --metaphlan_db ./test_input/test_datasets/metaphlan_dbs `# Path where the metaphlan4 database is located` \
+    --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 `# Index of the metaphlan4 database` \
+    --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz `# Humann database to do the nucleotide search (based on already built annotations)` \
+    --protein_db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz  `# Humann database to do the translation search (by default this is by-passed)` \
+    --trimmo-cores 70 \
+    --hisat2-cores 70 \
+    --kraken2-cores 70
 
 singularity run --cleanenv metaline.sif metaline \
     -r all \
-    -j 16 \
+    -j 30 \
     --configfile test_kraken2_standard.json
 ```
 
