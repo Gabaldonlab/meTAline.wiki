@@ -21,7 +21,6 @@
 
 **Outputs and target rules**
 * [Available target rules](https://github.com/Gabaldonlab/meTAline/wiki/Available-target-rules)
-* [Benchmark outputs](https://github.com/Gabaldonlab/meTAline/wiki/Benchmark-outputs)
 
 **Debugging**
 * [Debugging meTAline](https://github.com/Gabaldonlab/meTAline/wiki/Debugging-meTAline)
