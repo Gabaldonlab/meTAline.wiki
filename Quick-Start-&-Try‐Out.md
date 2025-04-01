@@ -232,22 +232,6 @@ metaline-test-output/
 │   ├── V300091236_L01_100_1_unpaired.fq.gz
 │   ├── V300091236_L01_100_2_paired.fq.gz
 │   └── V300091236_L01_100_2_unpaired.fq.gz
-└── WGS_logs
-    ├── 20241108.102621.871345.biom.log
-    ├── 20241108.102621.871345.concatenation.log
-    ├── 20241108.102621.871345.extracted_reads.log
-    ├── 20241108.102621.871345.fastqc.log
-    ├── 20241108.102621.871345.illumina_kraken2.log
-    ├── 20241108.102621.871345.krona.log
-    ├── 20241108.102621.871345_mock.alignment.log
-    ├── 20241108.102621.871345_mock.all.rule.log
-    ├── 20241108.102621.871345_mock.bam2fasta.log
-    ├── 20241108.102621.871345_mock.index_bam.log
-    ├── 20241108.102621.871345.R_alpha_div.log
-    ├── 20241108.102621.871345.R_barplot.log
-    ├── 20241108.102621.871345.R_phyloseq.log
-    ├── 20241108.102621.871345.V300091236_L01_100.trimmomatic.log
-    └── 20241108.102909.408489.illumina_kraken2.log
 ```
 
 ---
