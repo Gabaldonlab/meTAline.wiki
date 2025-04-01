@@ -41,13 +41,13 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config \
     --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 `# Index of the metaphlan4 database` \
     --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz `# Humann database to do the nucleotide search (based on already built annotations)` \
     --protein_db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz  `# Humann database to do the translation search (by default this is by-passed)` \
-    --trimmo-cores 70 \
-    --hisat2-cores 70 \
-    --kraken2-cores 70
+    --trimmo-cores 90 \
+    --hisat2-cores 90 \
+    --kraken2-cores 90
 
 singularity run --cleanenv metaline.sif metaline \
     -r all \
-    -j 30 \
+    -j 16 \
     --configfile test_kraken2_standard.json
 ```
 

@@ -66,10 +66,14 @@ make download-test-datasets
 > [!IMPORTANT]
 > The arguments for `--metaline_cmd` and `--greasy_cmd` must be quoted (E.G.: `--generate_config_cmd "singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-0.8.0-alpha/metaline.sif metaline-generate-config"`)
 
+> [!NOTE]
+> It is advised to keep some of the "--cluster-node-cores" free for greasy and slurm to manage the executions.
+
 ```sh
 singularity run --cleanenv ./metaline.sif metaline-prepare-greasy-array-job \
+    --metaline-rule "all" \
     --basedir ./test_output \
-    --metaline_cmd "module load singularity && singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-0.8.0-alpha/metaline.sif metaline -r all -j 16 --configfile" \
+    --metaline_cmd "module load singularity && singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-0.8.0-alpha/metaline.sif metaline" \
     --greasy_cmd "/apps/GPP/GREASY/2.2.4.1/INTEL/IMPI/bin/greasy" \
     --reference-genome ./test_input/test_datasets/grch38_index/genome \
     --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE \
@@ -79,8 +83,12 @@ singularity run --cleanenv ./metaline.sif metaline-prepare-greasy-array-job \
     --metaphlan-index  mpa_vJun23_CHOCOPhlAnSGB_202307 \
     --n-db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
     --protein-db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz \
-    --max_workers 4 \
-    --joblist_size 2
+    --joblist_size 2 `# Max. number of jobs per each node in the Greasy array.` \
+    --cluster-node-cores 110 `# Adjust these cores according to your cluster node's resouces.` \
+    --trimmo-cores 90 `# Adjust these cores according to the --cluster-node-cores.` \
+    --hisat2-cores 90 `# Adjust these cores according to the --cluster-node-cores.` \
+    --kraken2-cores 90 `# Adjust these cores according to the --cluster-node-cores.` \
+    --snakemake-cores 16 `# Adjust these cores according to the --cluster-node-cores.`
 ```
 
 > [!IMPORTANT]
