@@ -24,7 +24,7 @@ For further information about the build and setup process, visit our Wiki on [Bu
 #SBATCH --qos=your_quality_of_service # The queue for the job
 #SBATCH --account=my_account
 #SBATCH --time=24:00:00 # The time you request for the job
-#SBATCH --constraint=highmem # To run in highmem nodes
+#SBATCH --constraint=highmem # To run in highmem nodes, in case it's available in your cluster.
 
 module load singularity
 
