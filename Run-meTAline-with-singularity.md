@@ -22,7 +22,7 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config `# Path where
 singularity run --cleanenv ./metaline.sif metaline \
     -r kmer_taxonomy \
     -j 16 \
-    --config-file ./test_output/test_run.json  # Indicate where the created config file is
+    --configfile ./test_output/test_run.json  # Indicate where the created config file is
 ```
 
 **OR test it with dry run only!**
@@ -32,11 +32,11 @@ singularity run --cleanenv metaline.sif \
     metaline \
     -r all \
     -j 16 \
-    --config-file my_metaline_config.json \
+    --configfile my_metaline_config.json \
     -n # Dry run
 ```
 
-The `-n` option is for a dry run, avoding the execution of any job yet. `-j` is the number of threads provided to the pipeline. In this specific example, we selected the rule all using the parameter `-r`. You can use different configs by adding the `--config-file` parameter but it requires that you comment the configfile argument in the main meTAline.smk.
+The `-n` option is for a dry run, avoding the execution of any job yet. `-j` is the number of threads provided to the pipeline. In this specific example, we selected the rule all using the parameter `-r`. You can use different configs by adding the `--configfile` parameter but it requires that you comment the configfile argument in the main meTAline.smk.
 
 For further information about the flags, run:
 

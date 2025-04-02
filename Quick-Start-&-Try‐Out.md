@@ -144,7 +144,7 @@ docker run --rm \
     metaline \
         -r kmer_taxonomy \
         -j 16 \
-        --config-file /output-directory/test_run.json # Indicate where the created config file (path in --config-file) is
+        --configfile /output-directory/test_run.json # Indicate where the created config file is.
 ```
 
 ---

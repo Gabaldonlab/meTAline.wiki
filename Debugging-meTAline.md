@@ -82,7 +82,7 @@ singularity run --cleanenv metaline.sif \
     metaline \
     -r all \
     -j 16 \
-    --config-file my_metaline_config.json
+    --configfile my_metaline_config.json
 ```
 
 **Modified command:**
@@ -91,7 +91,7 @@ singularity run --cleanenv --bind ./meTAline:/meTAline metaline.sif \
     metaline \
     -r all \
     -j 16 \
-    --config-file my_metaline_config.json
+    --configfile my_metaline_config.json
 ```
 
 This allows you to test modifications to the pipeline without needing to rebuild or recompile the Singularity image, significantly speeding up development and debugging iterations.

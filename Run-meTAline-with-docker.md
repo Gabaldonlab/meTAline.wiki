@@ -54,7 +54,7 @@ docker run --rm `# Runs the Docker container and removes it after it finishes ru
     metaline `# Command to run the pipeline` \
         -r kmer_taxonomy `# Rule to execute` \
         -j 16 `# Number of threads provided to the pipeline` \
-        --config-file /output-directory/test_run.json  `# Indicate where the created config file (path in --config-file) is`
+        --configfile /output-directory/test_run.json  `# Indicate where the created config file (path in --config-file) is`
 ```
 
 **OR test it with dry run only!**
@@ -67,11 +67,11 @@ docker run --rm \  # Runs the Docker container and removes it after it finishes 
     metaline \  # Command to run the pipeline
         -r kmer_taxonomy \  # Rule to execute
         -j 16 \  # Number of threads provided to the pipeline
-        --config-file /output-directory/test_run.json \  # Indicate where the created config file (path in --config-file) is
+        --configfile /output-directory/test_run.json \  # Indicate where the created config file (path in --config-file) is
         -n  # Dry run
 ```
 
-The `-n` option is for a dry run, avoiding the execution of any job yet. `-j` is the number of threads provided to the pipeline. In this specific example, we selected the rule all using the parameter `-r`. You can use different configs by adding the `--config-file` parameter but it requires that you comment the configfile argument in the main meTAline.smk.
+The `-n` option is for a dry run, avoiding the execution of any job yet. `-j` is the number of threads provided to the pipeline. In this specific example, we selected the rule all using the parameter `-r`. You can use different configs by adding the `--configfile` parameter but it requires that you comment the configfile argument in the main meTAline.smk.
 
 For further information about the flags, run:
 

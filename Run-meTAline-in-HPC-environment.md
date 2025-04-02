@@ -50,7 +50,7 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config \
 singularity run --cleanenv metaline.sif metaline \
     -r all \
     -j 16 \
-    --config-file test_kraken2_standard.json
+    --configfile test_kraken2_standard.json
 ```
 
 You can run it with:
