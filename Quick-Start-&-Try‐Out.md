@@ -72,7 +72,7 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config \
 singularity run --cleanenv ./metaline.sif metaline \
     -r kmer_taxonomy \
     -j 16 \
-    --config-file ./test_run.json
+    --configfile ./test_run.json
 ```
 
 ---
