@@ -53,7 +53,7 @@ make download-test-datasets
 - Generate the configuration file to run the job:
 ```sh
 singularity run --cleanenv ./metaline.sif metaline-generate-config \
-    --configFile test_run.json \
+    --config-file test_run.json \
     --extension fq.gz \
     --basedir ./test_output \
     --reads-directory  ./test_input \
@@ -61,10 +61,10 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config \
     --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE \
     --sample-barcode test_run \
     --fastq-prefix V300091236_L01_100 \
-    --metaphlan_db ./test_input/test_datasets/metaphlan_dbs \
-    --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 \
-    --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
-    --protein_db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz
+    --metaphlan-db ./test_input/test_datasets/metaphlan_dbs \
+    --metaphlan-index mpa_vJun23_CHOCOPhlAnSGB_202307 \
+    --n-db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
+    --protein-db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz
 ```
 
 - Run the job with the previously generated configuration file:
@@ -72,7 +72,7 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config \
 singularity run --cleanenv ./metaline.sif metaline \
     -r kmer_taxonomy \
     -j 16 \
-    --configfile ./test_run.json
+    --config-file ./test_run.json
 ```
 
 ---
@@ -121,7 +121,7 @@ docker run --rm \
     -v ./test_output:/output-directory \
     cgenomics/metaline:latest \
     metaline-generate-config \
-    --configFile /output-directory/test_run.json \
+    --config-file /output-directory/test_run.json \
     --extension fq.gz \
     --basedir /output-directory/ \
     --reads-directory  /input-directory/ \
@@ -129,10 +129,10 @@ docker run --rm \
     --krakendb /input-directory/test_datasets/minikraken2_v2_8GB_201904_UPDATE \
     --sample-barcode test_run \
     --fastq-prefix V300091236_L01_100 \
-    --metaphlan_db /input-directory/test_datasets/metaphlan_dbs \
-    --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 \
-    --n_db /input-directory/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
-    --protein_db /input-directory/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz
+    --metaphlan-db /input-directory/test_datasets/metaphlan_dbs \
+    --metaphlan-index mpa_vJun23_CHOCOPhlAnSGB_202307 \
+    --n-db /input-directory/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
+    --protein-db /input-directory/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz
 ```
 
 - Run the job with the previously generated configuration file:
@@ -144,7 +144,7 @@ docker run --rm \
     metaline \
         -r kmer_taxonomy \
         -j 16 \
-        --configfile /output-directory/test_run.json # Indicate where the created config file (path in --configFile) is
+        --config-file /output-directory/test_run.json # Indicate where the created config file (path in --config-file) is
 ```
 
 ---

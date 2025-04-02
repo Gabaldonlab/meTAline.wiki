@@ -18,39 +18,39 @@ chmod +x /usr/local/bin/metaline-prepare-greasy-array-job
 Run the script with the required arguments as follows:
 
 > [!IMPORTANT]
-> The arguments for `--metaline_cmd` and `--greasy_cmd` must be quoted (E.G.: `--generate_config_cmd "singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-0.8.0-alpha/metaline.sif metaline-generate-config"`)
+> The arguments for `--metaline-cmd` and `--greasy-cmd` must be quoted (E.G.: `--generate_config_cmd "singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-1.1.0/metaline.sif metaline-generate-config"`)
 
 ```sh
 metaline-prepare-greasy-array-job \
     --basedir ./test_output \
-    --metaline_cmd "module load singularity && singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-0.8.0-alpha/metaline.sif metaline -r all -j 16 --configfile" \
-    --greasy_cmd "/apps/GPP/GREASY/2.2.4.1/INTEL/IMPI/bin/greasy" \
+    --metaline-cmd "module load singularity && singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-1.1.0/metaline.sif metaline" \
+    --greasy-cmd "/apps/GPP/GREASY/2.2.4.1/INTEL/IMPI/bin/greasy" \
     --reference-genome ./test_input/test_datasets/grch38_index/genome \
     --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE \
     --reads-directory  ./test_input \
-    --fastq_extension fq.gz \
+    --fastq-extension fq.gz \
     --metaphlan-db ./test_input/test_datasets/metaphlan_dbs \
     --metaphlan-index  mpa_vJun23_CHOCOPhlAnSGB_202307 \
     --n-db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
     --protein-db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz \
     --max_workers 4 \
-    --joblist_size 2
+    --joblist-size 2
 ```
 
 ### Required Arguments
 - `--basedir` → Base directory for output files.
-- `--metaline_cmd` → Command to execute MeTAline.
-- `--greasy_cmd` → Command to execute Greasy.
-- `--reference_genome` → Path to the indexed reference genome.
+- `--metaline-cmd` → Command to execute MeTAline.
+- `--greasy-cmd` → Command to execute Greasy.
+- `--reference-genome` → Path to the indexed reference genome.
 - `--krakendb` → Path to the Kraken database.
-- `--reads_directory` → Directory containing FASTQ read files.
-- `--fastq_extension` → Extension of FASTQ files (default: `fq.gz`).
+- `--reads-directory` → Directory containing FASTQ read files.
+- `--fastq-extension` → Extension of FASTQ files (default: `fq.gz`).
 - `--metaphlan-db` → Path to the Metaphlan database.
 - `--metaphlan-index` → Name of the Metaphlan database index.
-- `--n_db` → Path to the nucleotide search database.
+- `--n-db` → Path to the nucleotide search database.
 - `--protein-db` → Path to the protein search database.
 - `--max_workers` → Number of parallel workers (default: 4).
-- `--joblist_size` → Number of commands per job list file (default: 2).
+- `--joblist-size` → Number of commands per job list file (default: 2).
 
 ## Workflow
 1. Extracts common prefixes from FASTQ files in the reads directory.

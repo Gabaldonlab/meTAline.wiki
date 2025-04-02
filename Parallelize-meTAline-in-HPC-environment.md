@@ -64,7 +64,7 @@ make download-test-datasets
 3. In the HPC cluster generate the greasy array job setup files:
 
 > [!IMPORTANT]
-> The arguments for `--metaline_cmd` and `--greasy_cmd` must be quoted (E.G.: `--generate_config_cmd "singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-0.8.0-alpha/metaline.sif metaline-generate-config"`)
+> The arguments for `--metaline-cmd` and `--greasy-cmd` must be quoted (E.G.: `--generate_config_cmd "singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-1.1.0/metaline.sif metaline-generate-config"`)
 
 > [!NOTE]
 > It is advised to keep some of the "--cluster-node-cores" free for greasy and slurm to manage the executions.
@@ -73,17 +73,17 @@ make download-test-datasets
 singularity run --cleanenv ./metaline.sif metaline-prepare-greasy-array-job \
     --metaline-rule "all" \
     --basedir /gpfs/projects/bsc40/current/dmajer/metaline-prepare-greasy-array-job/test_output \
-    --metaline_cmd "module load singularity && singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-1.1.0/metaline.fix.sif metaline" \
-    --greasy_cmd "/apps/GPP/GREASY/2.2.4.1/INTEL/IMPI/bin/greasy" \
+    --metaline-cmd "module load singularity && singularity run --cleanenv /gpfs/projects/bsc40/project/pipelines/meTAline/meTAline-1.1.0/metaline.fix.sif metaline" \
+    --greasy-cmd "/apps/GPP/GREASY/2.2.4.1/INTEL/IMPI/bin/greasy" \
     --reference-genome ./test_input/test_datasets/grch38_index/genome \
     --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE \
     --reads-directory  ./test_input \
-    --fastq_extension fq.gz \
+    --fastq-extension fq.gz \
     --metaphlan-db ./test_input/test_datasets/metaphlan_dbs \
     --metaphlan-index  mpa_vJun23_CHOCOPhlAnSGB_202307 \
     --n-db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
     --protein-db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz \
-    --joblist_size 2 `# Max. number of jobs per each node in the Greasy array.` \
+    --joblist-size 2 `# Max. number of jobs per each node in the Greasy array.` \
     --cluster-node-cores 110 `# Adjust these cores according to your cluster node's resouces.` \
     --trimmo-cores 90 `# Adjust these cores according to the --cluster-node-cores.` \
     --hisat2-cores 90 `# Adjust these cores according to the --cluster-node-cores.` \

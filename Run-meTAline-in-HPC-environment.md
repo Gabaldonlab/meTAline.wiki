@@ -29,7 +29,7 @@ For further information about the build and setup process, visit our Wiki on [Bu
 module load singularity
 
 singularity run --cleanenv ./metaline.sif metaline-generate-config \
-    --configFile ./test_output/test_run.json `# Name you want to give to the output configuration file.` \
+    --config-file ./test_output/test_run.json `# Name you want to give to the output configuration file.` \
     --extension fq.gz `# Extension of the raw reads files` \
     --basedir ./test_output `# Base directory in which the pipeline will create output` \
     --reads-directory  ./test_input `# Directory where the fastqs reads are stored` \
@@ -37,10 +37,10 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config \
     --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE `# Kraken2 databse` \
     --sample-barcode test_run `# Identification of the sample in the output files` \
     --fastq-prefix V300091236_L01_100 `# Wildcard parameter corresponding to the basename of the fastq files` \
-    --metaphlan_db ./test_input/test_datasets/metaphlan_dbs `# Path where the metaphlan4 database is located` \
-    --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 `# Index of the metaphlan4 database` \
-    --n_db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz `# Humann database to do the nucleotide search (based on already built annotations)` \
-    --protein_db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz  `# Humann database to do the translation search (by default this is by-passed)` \
+    --metaphlan-db ./test_input/test_datasets/metaphlan_dbs `# Path where the metaphlan4 database is located` \
+    --metaphlan-index mpa_vJun23_CHOCOPhlAnSGB_202307 `# Index of the metaphlan4 database` \
+    --n-db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz `# Humann database to do the nucleotide search (based on already built annotations)` \
+    --protein-db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz  `# Humann database to do the translation search (by default this is by-passed)` \
     --trimmo-cores 90 \
     --hisat2-cores 90 \
     --kraken2-cores 90
@@ -48,7 +48,7 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config \
 singularity run --cleanenv metaline.sif metaline \
     -r all \
     -j 16 \
-    --configfile test_kraken2_standard.json
+    --config-file test_kraken2_standard.json
 ```
 
 You can run it with:

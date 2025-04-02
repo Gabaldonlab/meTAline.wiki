@@ -30,7 +30,7 @@ docker run --rm `# Runs the Docker container and removes it after it finishes ru
     -v ./test_output:/output-directory `# Mounts the host's output directory to the /output-directory directory inside the container` \
     cgenomics/metaline:latest `# The name of your Docker image` \
     metaline-generate-config `# Command to generate the config file` \
-        --configFile /output-directory/test_run.json `# Name you want to give to the output configuration file` \
+        --config-file /output-directory/test_run.json `# Name you want to give to the output configuration file` \
         --extension fq.gz `# Extension of the raw reads files` \
         --basedir /output-directory/ `# Base directory in which the pipeline will create output` \
         --reads-directory  /input-directory/  `# Directory where the fastqs reads are stored` \
@@ -38,10 +38,10 @@ docker run --rm `# Runs the Docker container and removes it after it finishes ru
         --krakendb /input-directory/test_datasets/minikraken2_v2_8GB_201904_UPDATE  `# Kraken2 database` \
         --sample-barcode test_run `# Identification of the sample in the output files` \
         --fastq-prefix V300091236_L01_100 `# Wildcard parameter corresponding to the basename of the fastq files located in the --reads-directory` \
-        --metaphlan_db /input-directory/test_datasets/metaphlan_dbs `# Path where the metaphlan4 database is located` \
-        --metaphlan_Index mpa_vJun23_CHOCOPhlAnSGB_202307 `# Index of the metaphlan4 database` \
-        --n_db  /input-directory/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz `# Humann database to do the nucleotide search (based on already built annotations)` \
-        --protein_db /input-directory/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz  `# Humann database to do the translation search (by default this is by-passed)`
+        --metaphlan-db /input-directory/test_datasets/metaphlan_dbs `# Path where the metaphlan4 database is located` \
+        --metaphlan-index mpa_vJun23_CHOCOPhlAnSGB_202307 `# Index of the metaphlan4 database` \
+        --n-db  /input-directory/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz `# Humann database to do the nucleotide search (based on already built annotations)` \
+        --protein-db /input-directory/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz  `# Humann database to do the translation search (by default this is by-passed)`
 ```
 
 ## Run of the pipeline, indicating the config file with all the details
@@ -54,7 +54,7 @@ docker run --rm `# Runs the Docker container and removes it after it finishes ru
     metaline `# Command to run the pipeline` \
         -r kmer_taxonomy `# Rule to execute` \
         -j 16 `# Number of threads provided to the pipeline` \
-        --configfile /output-directory/test_run.json  `# Indicate where the created config file (path in --configFile) is`
+        --config-file /output-directory/test_run.json  `# Indicate where the created config file (path in --config-file) is`
 ```
 
 **OR test it with dry run only!**
@@ -67,11 +67,11 @@ docker run --rm \  # Runs the Docker container and removes it after it finishes 
     metaline \  # Command to run the pipeline
         -r kmer_taxonomy \  # Rule to execute
         -j 16 \  # Number of threads provided to the pipeline
-        --configfile /output-directory/test_run.json \  # Indicate where the created config file (path in --configFile) is
+        --config-file /output-directory/test_run.json \  # Indicate where the created config file (path in --config-file) is
         -n  # Dry run
 ```
 
-The `-n` option is for a dry run, avoiding the execution of any job yet. `-j` is the number of threads provided to the pipeline. In this specific example, we selected the rule all using the parameter `-r`. You can use different configs by adding the `--configfile` parameter but it requires that you comment the configfile argument in the main meTAline.smk.
+The `-n` option is for a dry run, avoiding the execution of any job yet. `-j` is the number of threads provided to the pipeline. In this specific example, we selected the rule all using the parameter `-r`. You can use different configs by adding the `--config-file` parameter but it requires that you comment the configfile argument in the main meTAline.smk.
 
 For further information about the flags, run:
 
