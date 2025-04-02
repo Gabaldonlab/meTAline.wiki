@@ -10,6 +10,8 @@ For further information about the build and setup process, visit our Wiki on [Bu
 
 **EXAMPLE'S CONTENT**
 
+
+*Later referenced as `example_hpc_sbatch.job`*
 ```bash
 #!/bin/bash
 
