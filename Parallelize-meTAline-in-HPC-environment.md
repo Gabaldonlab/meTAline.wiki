@@ -73,7 +73,7 @@ make download-test-datasets
 singularity run --cleanenv ./metaline.sif metaline-prepare-greasy-array-job \
     --metaline-rule "all" \
     --basedir ~/metaline-prepare-greasy-array-job/test_output \
-    --metaline-cmd "module load singularity && singularity run --cleanenv ~/project/pipelines/meTAline/meTAline-1.1.0/metaline.fix.sif metaline" \
+    --metaline-cmd "module load singularity && singularity run --cleanenv ~/project/pipelines/meTAline/meTAline-1.1.0/metaline.sif metaline" \
     --greasy-cmd "/apps/GPP/GREASY/2.2.4.1/INTEL/IMPI/bin/greasy" \
     --reference-genome ./test_input/test_datasets/grch38_index/genome \
     --krakendb ./test_input/test_datasets/minikraken2_v2_8GB_201904_UPDATE \
