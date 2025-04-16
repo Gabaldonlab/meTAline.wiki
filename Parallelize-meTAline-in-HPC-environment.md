@@ -84,10 +84,10 @@ singularity run --cleanenv ./metaline.sif metaline-prepare-greasy-array-job \
     --n-db ./test_input/test_datasets/chocophlan_EC_FILTERED.v4_alpha.tar.gz \
     --protein-db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz \
     --joblist-size 2 `# Max. number of jobs per each node in the Greasy array.` \
-    --cluster-node-cores 110 `# Adjust these cores according to your cluster node's resouces.` \
-    --trimmo-cores 90 `# Adjust these cores according to the --cluster-node-cores.` \
-    --hisat2-cores 90 `# Adjust these cores according to the --cluster-node-cores.` \
-    --kraken2-cores 90 `# Adjust these cores according to the --cluster-node-cores.` \
+    --cluster-node-cores 24 `# Adjust these cores according to your cluster node's resouces.` \
+    --trimmo-cores 16 `# Adjust these cores according to the --cluster-node-cores.` \
+    --hisat2-cores 16 `# Adjust these cores according to the --cluster-node-cores.` \
+    --kraken2-cores 16 `# Adjust these cores according to the --cluster-node-cores.` \
     --snakemake-cores 16 `# Adjust these cores according to the --cluster-node-cores.`
 ```
 
