@@ -21,19 +21,19 @@ Please note that while we designed the pipeline to be as generalizable as possib
 
 For example:
 
-If _ is used before indicating 1 (for forward) and 2 (for reverse): {file}**_**1.{extension}
+If _ is used before indicating 1 (for forward) and 2 (for reverse): {file}_1.{extension}
 
-If .R is used as the prefix: {file}**.R**1.{extension}
+If .R is used as the prefix: {file}.R1.{extension}
 
 Examples:
 
 For sample G12, you have these two files as raw data: "sample_G12_1.fastq.gz"  and "sample_G12_2.fastq.gz"
 
-In this case you will indicate --extension fastq.gz and --prefix-fr _
+In this case you will indicate _--extension_ fastq.gz and _--prefix-fr_ _
 
 but, in case the raw files are: sample_G12.R1.fq.gz   and sample_G12.R1.fq.gz, then:
 
---extension fq.gz and --prefix-fr .R
+_--extension_ fq.gz and -_-prefix-fr_ .R
 
 ## Run of the pipeline, indicating the config file with all the details
 ```sh
