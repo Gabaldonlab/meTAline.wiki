@@ -104,7 +104,7 @@ singularity run --cleanenv ./metaline.sif metaline-prepare-greasy-array-job \
 > For sample G12, you have these two files as raw data: **sample_G12_1.fastq.gz**  and **sample_G12_2.fastq.gz**
 >
 > In this case you will indicate `--extension fastq.gz` and `--prefixes-fr "_"`, but in case the raw files are: "sample_G12.R1.fq.gz" and "sample_G12.R1.fq.gz", then:
-> `--extension fq.gz` and `--prefixes-fr .R`
+> `--extension fq.gz` and `--prefixes-fr ".R"`
 
 > [!IMPORTANT]
 > It is important for different users to review and adjust the `launch_metaline.job` file according to their HPC cluster's SLURM setup.
