@@ -17,11 +17,13 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config `# Path where
     --protein-db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz  `# Humann database to do the translation search (by default this is by-passed)`
 ```
 
-Please note that while we designed the pipeline to be as generalizable as possible, we identified sample naming as a potential source of issues. To address this, we introduced the --extension parameter.We recommend setting the extension to either "fastq.gz" or "fq.gz". By default, meTAline uses "fastq.gz".Additionally, we added the --prefix-fr parameter, which allows you to specify the naming convention used to distinguish forward and reverse reads. By default the default value will be "_" For example:
+Please note that while we designed the pipeline to be as generalizable as possible, we identified sample naming as a potential source of issues. To address this, we introduced the _--extension_ parameter.We recommend setting the extension to either "fastq.gz" or "fq.gz". By default, meTAline uses "fastq.gz".Additionally, we added the _--prefix-fr_ parameter, which allows you to specify the naming convention used to distinguish forward and reverse reads. By default the default value will be "_" .
 
-If "_" is used before indicating 1 (for forward) and 2 (for reverse): {file}"_"1.{extension}
+For example:
 
-If ".R" is used as the prefix: {file}".R"1.{extension}
+If _ is used before indicating 1 (for forward) and 2 (for reverse): {file}**_**1.{extension}
+
+If .R is used as the prefix: {file}**.R**1.{extension}
 
 Examples:
 
