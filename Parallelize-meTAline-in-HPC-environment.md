@@ -92,7 +92,8 @@ singularity run --cleanenv ./metaline.sif metaline-prepare-greasy-array-job \
 ```
 
 > [!IMPORTANT]
-> Please note that while we designed the pipeline to be as generalizable as possible, we identified sample naming as a potential source of issues. To address this, we introduced the `--extension` parameter.We recommend setting the extension to either "fastq.gz" or "fq.gz". By default, meTAline uses "fastq.gz".Additionally, we added the `--prefixes-fr` parameter, which allows you to specify the naming convention used to distinguish forward and reverse reads. By default the value will be "_" .
+> Please note that while we designed the pipeline to be as generalizable as possible, we identified sample naming as a potential source of issues. To address this, we introduced the `--extension` parameter.We recommend setting the extension to either "fastq.gz" or "fq.gz". By default, meTAline uses "fastq.gz".Additionally, we added the `--prefixes-fr` parameter, which allows you to specify the naming convention used to distinguish forward and reverse reads.
+> By default the value will be "_", but the parameter can take multiple arguments as `--prefixes-fr "_" ".R" ".".
 >
 > For example:
 > If _ is used before indicating 1 (for forward) and 2 (for reverse): {file}_1.{extension}
