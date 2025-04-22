@@ -17,7 +17,7 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config `# Path where
     --protein-db ./test_input/test_datasets/uniref90_annotated_v4_alpha_ec_filtered.tar.gz  `# Humann database to do the translation search (by default this is by-passed)`
 ```
 
-Please note that while we designed the pipeline to be as generalizable as possible, we identified sample naming as a potential source of issues. To address this, we introduced the _--extension_ parameter.We recommend setting the extension to either "fastq.gz" or "fq.gz". By default, meTAline uses "fastq.gz".Additionally, we added the _--prefix-fr_ parameter, which allows you to specify the naming convention used to distinguish forward and reverse reads. By default the value will be "_" .
+Please note that while we designed the pipeline to be as generalizable as possible, we identified sample naming as a potential source of issues. To address this, we introduced the `--extension_ parameter`.We recommend setting the extension to either "fastq.gz" or "fq.gz". By default, meTAline uses "fastq.gz".Additionally, we added the `--prefix-fr` parameter, which allows you to specify the naming convention used to distinguish forward and reverse reads. By default the value will be "_" .
 
 For example:
 
@@ -29,11 +29,11 @@ Examples:
 
 For sample G12, you have these two files as raw data: "sample_G12_1.fastq.gz"  and "sample_G12_2.fastq.gz"
 
-In this case you will indicate _--extension_ fastq.gz and _--prefix-fr_ _
+In this case you will indicate `--extension` fastq.gz and `--prefix-fr` _
 
 but, in case the raw files are: "sample_G12.R1.fq.gz" and "sample_G12.R1.fq.gz", then:
 
-_--extension_ fq.gz and -_-prefix-fr_ .R
+`--extension` fq.gz and `--prefix-fr` .R
 
 ## Run of the pipeline, indicating the config file with all the details
 ```sh
