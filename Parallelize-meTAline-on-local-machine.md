@@ -84,5 +84,5 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config --config-file
 3. Run the `commands.txt` file with `parallel`
 
 ```sh
-parallel -j 2 < commands.txt  # Note the -P flag that controlls how many commands should be running at once during execution!
+parallel -j 2 < commands.txt
 ```
