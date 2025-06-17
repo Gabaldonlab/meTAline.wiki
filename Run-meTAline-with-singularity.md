@@ -34,7 +34,7 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config `# Path where
 ## Run of the pipeline, indicating the config file with all the details
 ```sh
 singularity run --cleanenv ./metaline.sif metaline \
-    -r kmer_taxonomy \
+    kmer_taxonomy \
     -j 16 \
     --configfile ./test_output/test_run.json  # Indicate where the created config file is
 ```
@@ -44,7 +44,7 @@ singularity run --cleanenv ./metaline.sif metaline \
 ```bash
 singularity run --cleanenv metaline.sif \
     metaline \
-    -r all \
+    all \
     -j 16 \
     --configfile my_metaline_config.json \
     -n # Dry run

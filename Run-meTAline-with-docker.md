@@ -66,7 +66,7 @@ docker run --rm `# Runs the Docker container and removes it after it finishes ru
     -v ./test_output:/output-directory `# Mounts the host's output directory to the /output-directory directory inside the container` \
     cgenomics/metaline:latest `# The name of your Docker image` \
     metaline `# Command to run the pipeline` \
-        -r kmer_taxonomy `# Rule to execute` \
+        kmer_taxonomy `# Rule to execute` \
         -j 16 `# Number of threads provided to the pipeline` \
         --configfile /output-directory/test_run.json  `# Indicate where the created config file (path in --config-file) is`
 ```
@@ -79,7 +79,7 @@ docker run --rm \  # Runs the Docker container and removes it after it finishes 
     -v ./test_output:/output-directory \  # Mounts the host's output directory to the /output-directory directory inside the container
     cgenomics/metaline:latest \  # The name of your Docker image
     metaline \  # Command to run the pipeline
-        -r kmer_taxonomy \  # Rule to execute
+        kmer_taxonomy \  # Rule to execute
         -j 16 \  # Number of threads provided to the pipeline
         --configfile /output-directory/test_run.json \  # Indicate where the created config file (path in --config-file) is
         -n  # Dry run

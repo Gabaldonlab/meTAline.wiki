@@ -31,7 +31,7 @@ cd metaline
 ```
 
 4. Get Singularity image
-If you are on Debian based Linux (like Ubuntu) with x86-64 CPU architecture, then you can simply download the provided [Singularity image](https://github.com/Gabaldonlab/meTAline/releases/download/v1.1.0/metaline.sif)
+If you are on Debian based Linux (like Ubuntu) with x86-64 CPU architecture, then you can simply download the provided [Singularity image](https://github.com/Gabaldonlab/meTAline/releases/download/v1.2.0/metaline.sif)
 
 If you are with other kind of CPU architecture or operating system, other Linux flavors or Mac (Windows is not supported by Singularity), then we recommend a fresh build, with the following command:
 
@@ -142,7 +142,7 @@ docker run --rm \
     -v ./test_output:/output-directory \
     cgenomics/metaline:latest \
     metaline \
-        -r kmer_taxonomy \
+        kmer_taxonomy \
         -j 16 \
         --configfile /output-directory/test_run.json # Indicate where the created config file is.
 ```

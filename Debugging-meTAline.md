@@ -12,7 +12,7 @@ docker run -dit \
     --name metaline-debug \
     -v ./test_input:/input-directory \
     -v ./test_output:/output-directory \
-    cgenomics/metaline:latest 
+    cgenomics/metaline:latest
 ```
 
 3. Attach a VsCode instance to the running container
@@ -80,7 +80,7 @@ Modify the command as follows:
 ```bash
 singularity run --cleanenv metaline.sif \
     metaline \
-    -r all \
+    all \
     -j 16 \
     --configfile my_metaline_config.json
 ```
@@ -89,7 +89,7 @@ singularity run --cleanenv metaline.sif \
 ```bash
 singularity run --cleanenv --bind ./meTAline:/meTAline metaline.sif \
     metaline \
-    -r all \
+    all \
     -j 16 \
     --configfile my_metaline_config.json
 ```

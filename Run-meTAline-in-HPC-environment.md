@@ -48,7 +48,7 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config \
     --kraken2-cores 90
 
 singularity run --cleanenv metaline.sif metaline \
-    -r all \
+    all \
     -j 16 \
     --configfile test_kraken2_standard.json
 ```
