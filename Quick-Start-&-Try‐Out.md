@@ -70,7 +70,7 @@ singularity run --cleanenv ./metaline.sif metaline-generate-config \
 - Run the job with the previously generated configuration file:
 ```sh
 singularity run --cleanenv ./metaline.sif metaline \
-    -r kmer_taxonomy \
+    kmer_taxonomy \
     -j 16 \
     --configfile ./test_run.json
 ```
