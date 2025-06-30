@@ -64,6 +64,13 @@ Understand the expected results and how to customize them:
 
 ---
 
+**Benchmark and reporting**
+
+After the completion of each meTAline run you will obtain a set of metrics per rule that you can include in an html report
+- [Benchmark output](https://github.com/Gabaldonlab/meTAline/wiki/Benchmark-outputs)
+- [Reporting](https://github.com/Gabaldonlab/meTAline/wiki/Reporting-meTAline)
+---
+
 [**Debugging**](https://github.com/Gabaldonlab/meTAline/wiki/Debugging-meTAline)
 
 Want to contribute or encountered an issue? Our Debugging meTAline section offers solutions to common problems and tips for troubleshooting.
