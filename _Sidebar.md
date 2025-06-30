@@ -25,6 +25,9 @@
 **Benchmark**
 * [Benchmark output](https://github.com/Gabaldonlab/meTAline/wiki/Benchmark-outputs)
 
+**Reporting**
+* [Report meTAline](https://github.com/Gabaldonlab/meTAline/wiki/Reporting-meTAline)
+
 **Debugging**
 * [Debugging meTAline](https://github.com/Gabaldonlab/meTAline/wiki/Debugging-meTAline)
 
