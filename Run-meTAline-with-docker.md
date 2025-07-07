@@ -2,8 +2,8 @@
 
 ```sh
 docker run --rm \  # Runs the Docker container and removes it after it finishes running
-    -v /path/to/input:/app/input \  # Mounts the host's input directory to the /app/input directory inside the container
-    -v /path/to/output:/app/output \  # Mounts the host's output directory to the /app/output directory inside the container
+    -v /path/to/input:/input-directory \  # Mounts the host's input directory to the /app/input directory inside the container
+    -v /path/to/output:/output-directory \  # Mounts the host's output directory to the /app/output directory inside the container
     cgenomics/metaline:latest \  # The name of your Docker image
     <command_placeholder> /input-directory /output-directory  # The script is executed with /input-directory and /output-directory as arguments
 ```
